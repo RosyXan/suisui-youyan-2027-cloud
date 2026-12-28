@@ -626,6 +626,7 @@ button:disabled { cursor: not-allowed; }
 .role-no { font-family: Georgia, serif; font-size: 11px; color: #e6ba73; letter-spacing: 2px; margin-bottom: 7px; }
 .role-card h4 { margin: 0 0 3px; font-family: var(--font-serif); font-size: 20px; color: #fff0d4; }
 .role-card .role-name { font-size: 11px; color: #efcb8f; margin-bottom: 7px; min-height: 17px; }
+.role-card .role-report { display: inline-block; margin-left: 7px; padding: 1px 7px; border-radius: 999px; background: rgba(230, 186, 115, 0.16); border: 1px solid rgba(230, 186, 115, 0.28); color: #f1d6a4; font-size: 9.5px; font-weight: 600; letter-spacing: 0.3px; vertical-align: 1px; white-space: nowrap; }
 .role-card p { margin: 0; font-size: 11px; line-height: 1.75; color: rgba(255, 236, 205, 0.68); }
 .thanks-line { margin-top: 17px; font-family: var(--font-serif); font-size: 22px; letter-spacing: 2px; color: #ffe4b2; text-align: center; }
 .slide-end-note { text-align: center; font-size: 10.5px; color: rgba(255, 234, 201, 0.45); margin-top: 8px; letter-spacing: 1px; }
@@ -5291,7 +5292,7 @@ window.__SEED__ = {
   <script>
 /* ============================================================
  * 岁岁有言 · 2027 新年留言墙 —— 讲解模式（HTML 幻灯片）
- * 10 页幻灯片：选题 / 功能 / 贺卡与头像 / 架构 / Trie / 回复树+小顶堆 / LRU+队列+栈+哈希 / 工程与测试 / 分工与展望
+ * 10 页幻灯片：选题 / 功能 / 架构 / 贺卡与头像 / Trie / 回复树+小顶堆 / LRU+队列+栈+哈希 / 工程与测试 / 分工与展望
  * 键盘：← → / PageUp PageDown / 空格翻页；N 备注；Esc 退出
  * ============================================================ */
 (function () {
@@ -5481,7 +5482,7 @@ window.__SEED__ = {
         ${safeCard({ style: 'draw', drawing: demoDrawingDataUrl(), content: '新年快乐！愿所愿皆成真，所行皆坦途～' }, '')}
       </div>
     </div>`;
-    return slideFrame('03 · 个性化表达', '让每一条祝福，都有自己喜欢的样子',
+    return slideFrame('04 · 个性化表达', '让每一条祝福，都有自己喜欢的样子',
       '除了写下文字，还可以挑一张祝福贺卡，或者亲手画一张手绘贺卡；头像也能从相册选、自己画，或交给系统随机生成。数据结构负责接住这些图片与资料。',
       `${demos}
       <div class="pers-bottom">
@@ -5511,7 +5512,7 @@ window.__SEED__ = {
   }
 
   function renderArchitecture() {
-    return slideFrame('04 · 系统架构', '一份数据，三种运行方式：本地 + 云端 + 离线',
+    return slideFrame('03 · 系统架构', '一份数据，三种运行方式：本地 + 云端 + 离线',
       '同一份 engine.js：本地 Node 服务做课堂备用，Netlify Functions v2 + Blobs 做云端在线，也被内联进单文件 HTML 做离线兜底；页面与后端只通过 REST/JSON 通信。',
       `<div class="eng-grid">
         <div class="eng-card">
@@ -5701,7 +5702,7 @@ localStorage['xy_offline_store_v1']</div>
             <div class="eng-test"><b>${TEST_NUMBERS.ds}</b><span>数据结构单元测试<br>Trie / 堆 / 树 / LRU / 队列 / 栈 / 样式与头像</span></div>
             <div class="eng-test"><b>${TEST_NUMBERS.api}</b><span>接口测试<br>发布 / 审核 / 点赞 / 回复 / 撤回 / 头像 / 并发</span></div>
             <div class="eng-test"><b>${TEST_NUMBERS.ui}</b><span>浏览器检查<br>贺卡 / 画板 / 头像 / 响应式 / 讲解模式</span></div>
-            <div class="eng-test"><b>2</b><span>运行模式<br>多人在线 + 离线单文件</span></div>
+            <div class="eng-test"><b>3</b><span>运行模式<br>本地 + 云端 + 离线</span></div>
           </div>
           <div class="eng-code" style="margin-top:11px">node test.js          # 数据结构单元测试
 node api_test.js      # REST 接口 · 多人并发
@@ -5717,9 +5718,9 @@ node build.js         # 重新构建单文件 index.html</div>
     return slideFrame('09 · 分工与展望', '三个人，一棵树，一场新年的留言',
       '课程项目不只是「把功能堆出来」：从选题、数据结构设计、前后端实现到测试与展示，我们做了完整的一次小产品迭代。',
       `<div class="role-grid">
-        <div class="role-card"><div class="role-no">ROLE 01</div><h4>前端交互与视觉</h4><div class="role-name">吴艺轩（f25071115）</div><p>留言墙与发布框、6 款祝福贺卡与手绘画板、头像三模式弹窗、回复树与详情弹窗、搜索联想、管理台与数据结构实验台、讲解模式与响应式适配。</p></div>
-        <div class="role-card"><div class="role-no">ROLE 02</div><h4>数据结构与算法</h4><div class="role-name">冯佳欣（f25016104）</div><p>Trie 敏感词 / 联想、小顶堆 Top-K、多叉回复树、LRU、队列、栈、哈希索引；贺卡样式与头像数据模型、图片校验、updateProfile 同步与单元测试。</p></div>
-        <div class="role-card"><div class="role-no">ROLE 03</div><h4>后端、测试与展示</h4><div class="role-name">程想（f25016101）</div><p>Node 接口与 JSON 持久化、多人在线同步、/api/profile 与 2MB 请求体限制、接口与浏览器测试、演示流程、README 与分工文档。</p></div>
+        <div class="role-card"><div class="role-no">ROLE 01</div><h4>前端交互与视觉</h4><div class="role-name">吴艺轩（f25071115）<span class="role-report">汇报第 5–10 页</span></div><p>留言墙与发布框、6 款祝福贺卡与手绘画板、头像三模式弹窗、回复树与详情弹窗、搜索联想、管理台与数据结构实验台、讲解模式与响应式适配。</p></div>
+        <div class="role-card"><div class="role-no">ROLE 02</div><h4>数据结构与算法</h4><div class="role-name">冯佳欣（f25016104）<span class="role-report">汇报第 1–2 页</span></div><p>Trie 敏感词 / 联想、小顶堆 Top-K、多叉回复树、LRU、队列、栈、哈希索引；贺卡样式与头像数据模型、图片校验、updateProfile 同步与单元测试。</p></div>
+        <div class="role-card"><div class="role-no">ROLE 03</div><h4>后端、测试与展示</h4><div class="role-name">程想（f25016101）<span class="role-report">汇报第 3–4 页</span></div><p>Node 接口与 JSON 持久化、多人在线同步、/api/profile 与 2MB 请求体限制、接口与浏览器测试、演示流程、README 与分工文档。</p></div>
       </div>
       <div class="eng-grid" style="margin-top:14px">
         <div class="eng-card">
@@ -5749,16 +5750,16 @@ node build.js         # 重新构建单文件 index.html</div>
   }
 
   const SLIDES = [
-    { id: 'cover', render: renderCover, notes: '开场：各位老师同学好，我们小组的项目是「岁岁有言 · 2027 新年留言墙」。它不是一张静态图片，也不是一份 PPT，而是一个现场就能打开、扫链接就能写祝福、并且在后台真实运行着多种数据结构的 Web 应用。接下来我们会用约 8 分钟，从选题、功能、系统架构，到数据结构设计、工程测试和分工，完整展示这个项目。' },
+    { id: 'cover', render: renderCover, notes: '开场：各位老师同学好，我们小组的项目是「岁岁有言 · 2027 新年留言墙」。它不是一张静态图片，也不是一份 PPT，而是一个现场就能打开、扫链接就能写祝福、并且在后台真实运行着多种数据结构的 Web 应用。今天我们按三段连续汇报：冯佳欣先讲选题与场景，程想讲功能全景和系统架构，吴艺轩讲个性化表达、核心数据结构、工程测试和总结。' },
     { id: 'topic', render: renderTopic, notes: '选题来自一个很真实的需求：元旦前大家都有祝福想表达，但群聊刷屏、朋友圈有压力，祝福很难沉淀。我们想做一个没有门槛的留言墙：点开链接就能写，能点赞、能回复，还能看到「此刻最受欢迎的祝福」。数字都是当前页面实时统计的。' },
-    { id: 'features', render: renderFeatures, notes: '这一页是功能全景。重点不是六个功能本身，而是每个功能背后对应一个数据结构：Trie 做敏感词与联想，小顶堆做 Top-10，多叉树做楼中楼回复，LRU 做最近浏览，队列做审核，栈做撤回，哈希表做索引与点赞去重。这次还加入了三种留言样式和自定义头像，下一页单独展开。' },
-    { id: 'personalization', render: renderPersonalization, notes: '这一页展示新增的个性化表达：留言可以像原来一样素素的，也可以选一款祝福贺卡，或者自己画一张手绘贺卡；头像支持相册上传、手绘和系统随机生成。技术上有两点值得讲：第一，图片都以 dataURL 形式随留言保存，服务端做白名单与大小校验；第二，头像按 clientId 存在 profile 哈希映射里，更换头像时会把该浏览器历史留言和回复的头像一起更新，匿名内容保持面具。' },
+    { id: 'features', render: renderFeatures, notes: '这一页是功能全景。重点不是六个功能本身，而是每个功能背后对应一个数据结构：Trie 做敏感词与联想，小顶堆做 Top-10，多叉树做楼中楼回复，LRU 做最近浏览，队列做审核，栈做撤回，哈希表做索引与点赞去重。这次还加入了三种留言样式和自定义头像，稍后吴艺轩会单独展开。' },
     { id: 'architecture', render: renderArchitecture, notes: '架构上前后端分离：前端是一个单文件 HTML，核心引擎 engine.js 同时供本地 Node、Netlify 云端和离线三种方式使用。云端版用 Functions v2 + Netlify Blobs 持久化，通过 ETag 条件写处理并发；本地 Node 与旧隧道做课堂备用；直接双击 HTML 时切到本地引擎与 localStorage，保证现场演示不会因为网络挂掉。' },
+    { id: 'personalization', render: renderPersonalization, notes: '这一页展示新增的个性化表达：留言可以像原来一样素素的，也可以选一款祝福贺卡，或者自己画一张手绘贺卡；头像支持相册上传、手绘和系统随机生成。技术上有两点值得讲：第一，图片都以 dataURL 形式随留言保存，服务端做白名单与大小校验；第二，头像按 clientId 存在 profile 哈希映射里，更换头像时会把该浏览器历史留言和回复的头像一起更新，匿名内容保持面具。' },
     { id: 'trie', render: renderTrie, notes: '第一个核心是 Trie 字典树。发布和回复都会先经过敏感词 Trie；搜索框输入「考」时，用同一棵前缀树联想出「考试顺利 / 考研上岸」。右侧可以直接输入一句话：正常祝福会通过，含敏感词会命中并高亮，哪怕中间加空格也会被去掉空格后识别。' },
     { id: 'tree', render: renderTreeHeap, notes: '第二个和第三个核心是回复树与小顶堆。回复可以再回复，所以用多叉树表示；页面递归遍历渲染，并统计每条回复的子树大小。小顶堆用来维护热度 Top-10：热度 = 点赞×2 + 回复×3 + 1；堆里始终保留最高的 K 条，整体 O(n log K)，比全排序更省。' },
     { id: 'structs', render: renderStructs, notes: '这一页是四个辅助结构：LRU 用哈希表加双向链表，做到 O(1) 的浏览缓存，容量 6；队列保证审核按进入顺序 FIFO；栈用于撤回上一条，后进先出；哈希表做留言索引，哈希集合做点赞去重。这些数字会随着现场操作变化。' },
     { id: 'engineering', render: renderEngineering, notes: '工程和测试方面：多人在线、云端部署（Netlify Functions v2 + Blobs、ETag 条件写）、离线兜底、输入安全、响应式布局；自动化测试覆盖 Trie、堆对拍、树、LRU、队列、栈、REST 接口与多人并发，同一套 76 项浏览器 E2E 也在云端复跑通过。测试数字是实际跑出来的。' },
-    { id: 'team', render: renderTeam, notes: '最后是分工和展望：吴艺轩负责前端交互与视觉，冯佳欣负责数据结构与算法以及本次的样式/头像数据模型，程想负责后端、测试与展示。我们最大的收获是：数据结构不再是纸上的题，而是用户点下发布、点赞、回复时真正发生的事。谢谢大家，欢迎提问。' }
+    { id: 'team', render: renderTeam, notes: '最后是分工和展望：开发上吴艺轩负责前端交互与视觉及项目统筹，冯佳欣负责数据结构与算法，程想负责后端、测试与展示；今天的汇报按三段连续页：冯佳欣第 1–2 页开场与选题，程想第 3–4 页功能与架构，吴艺轩第 5–10 页个性化表达、核心数据结构、工程测试和总结。我们最大的收获是：数据结构不再是纸上的题，而是用户点下发布、点赞、回复时真正发生的事。谢谢大家，欢迎提问。' }
   ];
 
   let idx = 0;

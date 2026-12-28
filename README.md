@@ -7,7 +7,7 @@
 > - 原始地址：<https://suisui-youyan-2027.netlify.app>
 > - 管理口令：`2027`
 > - Netlify 项目：<https://app.netlify.com/projects/suisui-youyan-2027>
-> - GitHub 仓库：<https://github.com/RosyXan/suisui-youyan-2027>
+> - GitHub 仓库：<https://github.com/RosyXan/suisui-youyan-2027-cloud>
 
 ## 一、它是怎么工作的
 
